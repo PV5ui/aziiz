@@ -1,0 +1,774 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نهاية عزيز | ذكرى ودعاء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0b0c;
+  --surface: #141416;
+  --surface-hover: #1c1c1f;
+  --border: #26262a;
+  --text: #ededef;
+  --muted: #8e8e93;
+  --accent: #a1a1aa;
+  --btn-bg: #27272a;
+  --btn-hover: #3f3f46;
+  --badge-bg: #18181b;
+  --soft-text: #d4d4d8;
+}
+
+body.light {
+  --bg: #f4f4f5;
+  --surface: #ffffff;
+  --surface-hover: #fafafa;
+  --border: #e4e4e7;
+  --text: #18181b;
+  --muted: #71717a;
+  --accent: #52525b;
+  --btn-bg: #18181b;
+  --btn-hover: #27272a;
+  --badge-bg: #f4f4f5;
+  --soft-text: #3f3f46;
+}
+
+* { box-sizing: border-box; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+
+body {
+  font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 50;
+}
+
+.nav-right { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 500; }
+.brand-dot { color: var(--text); display: flex; align-items: center; gap: 7px; font-weight: 600; }
+.live-stats { color: var(--muted); font-size: 0.84rem; }
+.live-stats b { color: var(--text); font-weight: 600; }
+
+.nav-left { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.icon-btn:hover { color: var(--text); border-color: var(--muted); }
+
+.write-nav-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.write-nav-btn:hover { background: var(--surface-hover); }
+
+.container {
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 24px 18px 44px;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-section {
+  text-align: center;
+  padding: 22px 10px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.candle-art { width: 68px; height: 68px; margin-bottom: 14px; opacity: 0.85; }
+
+.hero-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+.underline-word { position: relative; display: inline-block; }
+.underline-word::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -4px;
+  height: 2.5px;
+  background: var(--muted);
+  border-radius: 4px;
+}
+
+.hero-sub {
+  color: var(--muted);
+  font-size: 0.94rem;
+  margin: 0 0 22px;
+  line-height: 1.75;
+  max-width: 420px;
+}
+
+.dua-banner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  width: 100%;
+  text-align: center;
+}
+.ayah-text {
+  font-family: 'Amiri', serif;
+  font-size: 1.25rem;
+  line-height: 1.95;
+  color: var(--soft-text);
+  margin: 0 0 8px;
+}
+.ayah-ref {
+  font-size: 0.78rem;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 10px;
+}
+.dua-switch {
+  background: var(--badge-bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.dua-switch:hover { color: var(--text); border-color: var(--muted); }
+
+.primary-cta {
+  background: var(--btn-bg);
+  color: #fff;
+  border: 1px solid var(--border);
+  padding: 12px 26px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.primary-cta:hover { background: var(--btn-hover); }
+
+.compose-box {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 24px;
+}
+.compose-box.open { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+.field-label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+.input-field, .textarea-field {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  margin-bottom: 14px;
+  outline: none;
+}
+.input-field:focus, .textarea-field:focus { border-color: var(--muted); }
+
+.compose-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.cancel-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.search-bar { margin-bottom: 16px; }
+.msg-list { display: flex; flex-direction: column; gap: 14px; }
+
+.story-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+}
+.story-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.deceased-tag {
+  color: var(--text);
+  font-weight: 600;
+  background: var(--badge-bg);
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+.story-text {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  margin: 0 0 14px;
+  white-space: pre-wrap;
+  color: var(--text);
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.action-pill {
+  flex: 1;
+  background: var(--badge-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.action-pill:hover { border-color: var(--muted); background: var(--surface-hover); }
+
+.condolences-area {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.condolence-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.87rem;
+  line-height: 1.65;
+  color: var(--soft-text);
+}
+.condolence-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.reply-form {
+  display: none;
+  margin-top: 10px;
+}
+.reply-form.open { display: block; }
+.reply-input {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  outline: none;
+}
+.reply-send {
+  background: var(--btn-bg);
+  color: #fff;
+  border: 1px solid var(--border);
+  padding: 0 14px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quick-duas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.quick-dua-chip {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+.quick-dua-chip:hover { color: var(--text); border-color: var(--muted); }
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+.footer {
+  text-align: center;
+  padding: 18px 16px 26px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: auto;
+}
+.footer span {
+  color: var(--text);
+  font-weight: 600;
+  direction: ltr;
+  display: inline-block;
+}
+
+.toast {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #27272a;
+  color: #fff;
+  border: 1px solid #3f3f46;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  z-index: 300;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">تم نشر القصة والدعاء للجميع</div>
+
+<header class="navbar">
+  <div class="nav-right">
+    <span class="brand-dot">🕊️ نهاية عزيز</span>
+    <span class="live-stats"><b id="storyCount">0</b> ذكرى • <span style="color:#a1a1aa">●</span> عام للجميع</span>
+  </div>
+  <div class="nav-left">
+    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="تبديل المظهر">☀</button>
+    <button class="write-nav-btn" onclick="openCompose()">اذكر عزيزاً</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero-section">
+    <svg class="candle-art" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 12C40 12 33 21 33 27C33 30.866 36.134 34 40 34C43.866 34 47 30.866 47 27C47 21 40 12 40 12Z" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M40 34V40" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="30" y="40" width="20" height="28" rx="3" stroke="var(--muted)" stroke-width="1.6"/>
+      <path d="M22 68H58" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <h1 class="hero-title">نهاية <span class="underline-word">عزيز</span></h1>
+    <p class="hero-sub">مساحة هادئة لذكر من رحلوا وقصصهم، ليدعو لهم العابرون ويواسي بعضنا بعضاً على العام</p>
+
+    <div class="dua-banner">
+      <p class="ayah-text" id="ayahText">﴿ يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ • ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً • فَادْخُلِي فِي عِبَادِي • وَادْخُلِي جَنَّتِي ﴾</p>
+      <span class="ayah-ref" id="ayahRef">سورة الفجر (٢٧ - ٣٠)</span>
+      <button class="dua-switch" onclick="nextAyah()">آية أو دعاء آخر ↻</button>
+    </div>
+
+    <button class="primary-cta" onclick="openCompose()">اكتب اسم فقيدك وقصته 🤍</button>
+  </section>
+
+  <section class="compose-box" id="composeBox">
+    <form id="storyForm">
+      <label class="field-label">اسم المتوفي (رحمه الله)</label>
+      <input type="text" id="nameInput" class="input-field" required placeholder="اكتب اسم الفقيد...">
+      <label class="field-label">قصة وفاته أو ذكرى طيبة عنه</label>
+      <textarea id="storyInput" class="textarea-field" rows="4" required placeholder="اكتب قصته أو ما تود أن يدعو له الناس به..."></textarea>
+      <div class="compose-actions">
+        <button type="button" class="cancel-btn" onclick="closeCompose()">إلغاء</button>
+        <button type="submit" class="primary-cta" style="padding:9px 20px;font-size:0.88rem">نشر للجميع 🕊️</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="search-bar" id="searchBar" style="display:none">
+    <input type="text" id="searchInput" class="input-field" style="margin-bottom:0" placeholder="🔍 ابحث باسم المتوفي أو القصة...">
+  </div>
+
+  <div class="msg-list" id="storiesList"></div>
+</main>
+
+<footer class="footer">
+  صاحبة الموقع : <span>@PV15u</span>
+</footer>
+
+<script>
+const TOPIC = 'pv5ui_nihayat_aziz_public_2026_v1';
+const STORAGE_KEY = 'pv5ui_nihayat_aziz_cache_v1';
+
+const versesAndDuas = [
+  {
+    text: '﴿ يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ • ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً • فَادْخُلِي فِي عِبَادِي • وَادْخُلِي جَنَّتِي ﴾',
+    ref: 'سورة الفجر (٢٧ - ٣٠)'
+  },
+  {
+    text: '﴿ وَلَا تَحْسَبَنَّ الَّذِينَ قُتِلُوا فِي سَبِيلِ اللَّهِ أَمْوَاتًا ۚ بَلْ أَحْيَاءٌ عِندَ رَبِّهِمْ يُرْزَقُونَ • فَرِحِينَ بِمَا آتَاهُمُ اللَّهُ مِن فَضْلِهِ ﴾',
+    ref: 'سورة آل عمران (١٦٩ - ١٧٠)'
+  },
+  {
+    text: '﴿ إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ كَانَتْ لَهُمْ جَنَّاتُ الْفِرْدَوْسِ نُزُلًا • خَالِدِينَ فِيهَا لَا يَبْغُونَ عَنْهَا حِوَلًا ﴾',
+    ref: 'سورة الكهف (١٠٧ - ١٠٨)'
+  },
+  {
+    text: '« اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ، وَعَافِهِمْ وَاعْفُ عَنْهُمْ، وَأَكْرِمْ نُزُلَهُمْ، وَوَسِّعْ مُدْخَلَهُمْ، وَاجْعَلْ قُبُورَهُمْ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ »',
+    ref: 'دعاء للمتوفى'
+  },
+  {
+    text: '﴿ وَبَشِّرِ الصَّابِرِينَ • الَّذِينَ إِذَا أَصَابَتْهُم مُّصِيبَةٌ قَالُوا إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ • أُولَٰئِكَ عَلَيْهِمْ صَلَوَاتٌ مِّن رَّبِّهِمْ وَرَحْمَةٌ ﴾',
+    ref: 'سورة البقرة (١٥٥ - ١٥٧)'
+  }
+];
+
+let ayahIdx = 0;
+let stories = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+function nextAyah() {
+  ayahIdx = (ayahIdx + 1) % versesAndDuas.length;
+  document.getElementById('ayahText').textContent = versesAndDuas[ayahIdx].text;
+  document.getElementById('ayahRef').textContent = versesAndDuas[ayahIdx].ref;
+}
+
+function saveLocal() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(stories));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☾' : '☀';
+}
+
+function openCompose() {
+  document.getElementById('composeBox').classList.add('open');
+  document.getElementById('nameInput').focus();
+}
+
+function closeCompose() {
+  document.getElementById('composeBox').classList.remove('open');
+}
+
+function escapeHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+function toggleReply(id) {
+  const form = document.getElementById('rf_' + id);
+  if (form) {
+    form.classList.toggle('open');
+    const inp = document.getElementById('ri_' + id);
+    if (form.classList.contains('open') && inp) inp.focus();
+  }
+}
+
+function setQuickDua(id, text) {
+  const inp = document.getElementById('ri_' + id);
+  if (inp) {
+    inp.value = text;
+    inp.focus();
+  }
+}
+
+function renderStories(filter = '') {
+  const list = document.getElementById('storiesList');
+  const count = stories.length;
+  document.getElementById('storyCount').textContent = count;
+  document.getElementById('searchBar').style.display = count > 0 ? 'block' : 'none';
+
+  const q = filter.trim().toLowerCase();
+  const filtered = q ? stories.filter(s => s.name.toLowerCase().includes(q) || s.text.toLowerCase().includes(q)) : stories;
+
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="empty-state">${count === 0 ? 'لا توجد قصص منشورة بعد.<br>كن أول من يذكر فقيده ليدعو له الجميع 🤍' : 'لا توجد نتائج مطابقة للبحث.'}</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(s => {
+    const replies = s.replies || [];
+    const duasCount = s.duas || 0;
+    const repliesHtml = replies.length > 0 ? `
+      <div class="condolences-area">
+        ${replies.map(r => `
+          <div class="condolence-item">
+            <div class="condolence-meta">مواساة ودعاء • ${escapeHtml(r.time || 'الآن')}</div>
+            <div>${escapeHtml(r.text)}</div>
+          </div>
+        `).join('')}
+      </div>
+    ` : '';
+
+    return `
+      <div class="story-card">
+        <div class="story-header">
+          <span class="deceased-tag">🕊️ الفقيد: ${escapeHtml(s.name)}</span>
+          <span>${escapeHtml(s.time || 'الآن')}</span>
+        </div>
+        <p class="story-text">${escapeHtml(s.text)}</p>
+        <div class="card-actions">
+          <button class="action-pill" onclick="prayFor('${s.id}')">🤲 اللهم ارحمه (${duasCount})</button>
+          <button class="action-pill" onclick="toggleReply('${s.id}')">💬 مواساة ودعاء (${replies.length})</button>
+        </div>
+        <div class="reply-form" id="rf_${s.id}">
+          <div style="width:100%">
+            <div style="display:flex;gap:6px">
+              <input type="text" class="reply-input" id="ri_${s.id}" placeholder="اكتب دعاءً أو مواساة لأهله على العام..." onkeydown="if(event.key==='Enter')sendReply('${s.id}')">
+              <button class="reply-send" onclick="sendReply('${s.id}')">إرسال</button>
+            </div>
+            <div class="quick-duas">
+              <button type="button" class="quick-dua-chip" onclick="setQuickDua('${s.id}', 'الله يرحمه ويغفر له ويسكنه فسيح جناته 🤍')">الله يرحمه ويغفر له</button>
+              <button type="button" class="quick-dua-chip" onclick="setQuickDua('${s.id}', 'عظم الله أجركم وجبر مصابكم وألهمكم الصبر والسلوان')">عظم الله أجركم</button>
+              <button type="button" class="quick-dua-chip" onclick="setQuickDua('${s.id}', 'اللهم اجعل قبره روضة من رياض الجنة واجمعكم به في الفردوس')">اجعل قبره روضة من رياض الجنة</button>
+            </div>
+          </div>
+        </div>
+        ${repliesHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+async function publishEvent(payload) {
+  try {
+    await fetch('https://ntfy.sh/' + TOPIC, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  } catch (e) {}
+}
+
+async function fetchLiveHistory() {
+  try {
+    const res = await fetch('https://ntfy.sh/' + TOPIC + '/json?poll=1&since=all');
+    const raw = await res.text();
+    const lines = raw.trim().split('\n').filter(Boolean);
+    let updated = false;
+
+    for (const line of lines) {
+      try {
+        const evt = JSON.parse(line);
+        if (!evt.message) continue;
+        const data = JSON.parse(evt.message);
+
+        if (data.type === 'story' && data.item) {
+          if (!stories.some(x => x.id === data.item.id)) {
+            stories.unshift({ ...data.item, replies: [], duas: 0 });
+            updated = true;
+          }
+        } else if (data.type === 'reply' && data.storyId && data.reply) {
+          const target = stories.find(x => x.id === data.storyId);
+          if (target) {
+            if (!target.replies) target.replies = [];
+            if (!target.replies.some(r => r.id === data.reply.id)) {
+              target.replies.push(data.reply);
+              updated = true;
+            }
+          }
+        } else if (data.type === 'dua' && data.storyId && data.duaId) {
+          const target = stories.find(x => x.id === data.storyId);
+          if (target) {
+            if (!target.duaIds) target.duaIds = [];
+            if (!target.duaIds.includes(data.duaId)) {
+              target.duaIds.push(data.duaId);
+              target.duas = (target.duas || 0) + 1;
+              updated = true;
+            }
+          }
+        }
+      } catch (err) {}
+    }
+
+    if (updated) {
+      saveLocal();
+      renderStories(document.getElementById('searchInput').value);
+    }
+  } catch (e) {}
+}
+
+function listenStream() {
+  try {
+    const es = new EventSource('https://ntfy.sh/' + TOPIC + '/sse');
+    es.onmessage = (e) => {
+      try {
+        const evt = JSON.parse(e.data);
+        if (!evt.message) return;
+        const data = JSON.parse(evt.message);
+
+        if (data.type === 'story' && data.item) {
+          if (!stories.some(x => x.id === data.item.id)) {
+            stories.unshift({ ...data.item, replies: [], duas: 0 });
+            saveLocal();
+            renderStories(document.getElementById('searchInput').value);
+          }
+        } else if (data.type === 'reply' && data.storyId && data.reply) {
+          const target = stories.find(x => x.id === data.storyId);
+          if (target) {
+            if (!target.replies) target.replies = [];
+            if (!target.replies.some(r => r.id === data.reply.id)) {
+              target.replies.push(data.reply);
+              saveLocal();
+              renderStories(document.getElementById('searchInput').value);
+            }
+          }
+        } else if (data.type === 'dua' && data.storyId && data.duaId) {
+          const target = stories.find(x => x.id === data.storyId);
+          if (target) {
+            if (!target.duaIds) target.duaIds = [];
+            if (!target.duaIds.includes(data.duaId)) {
+              target.duaIds.push(data.duaId);
+              target.duas = (target.duas || 0) + 1;
+              saveLocal();
+              renderStories(document.getElementById('searchInput').value);
+            }
+          }
+        }
+      } catch (err) {}
+    };
+  } catch (e) {}
+}
+
+document.getElementById('storyForm').onsubmit = async function(e) {
+  e.preventDefault();
+  const name = document.getElementById('nameInput').value.trim();
+  const text = document.getElementById('storyInput').value.trim();
+  if (!name || !text) return;
+
+  const item = {
+    id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    name,
+    text,
+    time: 'الآن',
+    replies: [],
+    duas: 0,
+    duaIds: []
+  };
+
+  stories.unshift(item);
+  saveLocal();
+  renderStories();
+  this.reset();
+  closeCompose();
+  showToast('تم نشر القصة والدعاء للجميع 🤍');
+  await publishEvent({ type: 'story', item: { id: item.id, name: item.name, text: item.text, time: item.time } });
+};
+
+async function sendReply(storyId) {
+  const inp = document.getElementById('ri_' + storyId);
+  if (!inp) return;
+  const val = inp.value.trim();
+  if (!val) return;
+
+  const reply = {
+    id: 'rp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    text: val,
+    time: 'الآن'
+  };
+
+  const target = stories.find(x => x.id === storyId);
+  if (target) {
+    if (!target.replies) target.replies = [];
+    target.replies.push(reply);
+    saveLocal();
+    renderStories(document.getElementById('searchInput').value);
+    showToast('تم نشر مواساتك على العام');
+    await publishEvent({ type: 'reply', storyId, reply });
+  }
+}
+
+async function prayFor(storyId) {
+  const target = stories.find(x => x.id === storyId);
+  if (!target) return;
+  const duaId = 'd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+  if (!target.duaIds) target.duaIds = [];
+  target.duaIds.push(duaId);
+  target.duas = (target.duas || 0) + 1;
+  saveLocal();
+  renderStories(document.getElementById('searchInput').value);
+  showToast('تقبل الله دعاءك 🤲');
+  await publishEvent({ type: 'dua', storyId, duaId });
+}
+
+document.getElementById('searchInput').oninput = function(e) {
+  renderStories(e.target.value);
+};
+
+renderStories();
+fetchLiveHistory();
+listenStream();
+setInterval(fetchLiveHistory, 5000);
+</script>
+</body>
+</html>
